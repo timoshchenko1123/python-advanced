@@ -12,30 +12,45 @@
 from flask import Flask
 from flask_wtf import FlaskForm
 from wtforms import IntegerField, StringField
+from wtforms.validators import Email, NumberRange, InputRequired, Length
+
 from hw2_validators import number_length, NumberLength
 
 app = Flask(__name__)
 
 
-class RegistrationForm(FlaskForm):
-    email = StringField()
-    phone = IntegerField()
-    name = StringField()
-    address = StringField()
-    index = IntegerField()
-    comment = StringField()
+# class RegistrationForm(FlaskForm):
+#     email = StringField(validators=[InputRequired(), Email()])
+#     phone = StringField(validators=[
+#         InputRequired(),
+#         Length(min=10, max=10, message="Телефон — 10 символов")
+#     ])
+#     name = StringField(validators=[InputRequired()])
+#     address = StringField(validators=[InputRequired()])
+#     index = IntegerField(validators=[InputRequired()])
+#     comment = StringField()
 
+class RegistrationForm(FlaskForm):
+    email = StringField(validators=[InputRequired(), Email()])
+    phone = IntegerField(validators=[InputRequired(), NumberLength(min=10, max=10, message='номер должен быть в диапозоне от 10 до 10')])
+    name = StringField(validators=[InputRequired()])
+    address = StringField(validators=[InputRequired()])
+    index = IntegerField(validators=[InputRequired()])
+    comment = StringField()
+#
 
 @app.route("/registration", methods=["POST"])
 def registration():
     form = RegistrationForm()
 
     if form.validate_on_submit():
-        email, phone = form.email.data, form.phone.data
+        return (f"Вы успешно зарегистрировались! Ваши данные: <br>"
+                f'Имя: {form.name.data}<br>'
+                f'Телефон: {form.phone.data}<br>'
+                f'Email: {form.email.data}<br>'
+                f'Адрес: {form.address.data}', 200)
 
-        return f"Successfully registered user {email} with phone +7{phone}"
-
-    return f"Invalid input, {form.errors}", 400
+    return f"Некорректный ввод, {form.errors}", 400
 
 
 if __name__ == "__main__":

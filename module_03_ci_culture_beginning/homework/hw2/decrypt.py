@@ -24,7 +24,7 @@
 #     print(decryption)
 
 
-from flask import Flask
+from flask_apps import Flask
 
 
 app = Flask(__name__)

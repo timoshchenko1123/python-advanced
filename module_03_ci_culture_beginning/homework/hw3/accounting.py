@@ -1,6 +1,6 @@
 from typing import Dict
 
-from flask import Flask
+from flask_apps import Flask
 from datetime import datetime
 
 
