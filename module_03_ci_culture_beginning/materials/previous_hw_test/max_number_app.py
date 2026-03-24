@@ -1,6 +1,6 @@
 from typing import List
 
-from flask import Flask
+from flask_apps import Flask
 
 app = Flask(__name__)
 
