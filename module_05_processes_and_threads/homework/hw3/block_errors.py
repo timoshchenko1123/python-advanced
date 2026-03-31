@@ -9,15 +9,17 @@ from types import TracebackType
 
 class BlockErrors:
     def __init__(self, errors: Collection) -> None:
-        ...
+        self.errors = errors
 
-    def __enter__(self) -> None:
-        ...
+    def __enter__(self):
+        return self
 
     def __exit__(
             self,
             exc_type: Type[BaseException] | None,
             exc_val: BaseException | None,
-            exc_tb: TracebackType | None
-    ) -> Literal[True] | None:
-        ...
+            exc_tb: TracebackType | None) -> bool:
+
+        if exc_type is not None and issubclass(exc_type, tuple(self.errors)):
+            return True
+        return False
