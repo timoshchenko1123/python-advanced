@@ -9,7 +9,7 @@
 6) comment (текст, необязательно для заполнения).
 """
 
-from flask import Flask
+from flask import Flask, request
 from flask_wtf import FlaskForm
 from wtforms import IntegerField, StringField
 from wtforms.validators import Email, NumberRange, InputRequired, Length
@@ -41,7 +41,7 @@ class RegistrationForm(FlaskForm):
 
 @app.route("/registration", methods=["POST"])
 def registration():
-    form = RegistrationForm()
+    form = RegistrationForm(request.form)
 
     if form.validate_on_submit():
         return (f"Вы успешно зарегистрировались! Ваши данные: <br>"
