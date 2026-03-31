@@ -7,6 +7,7 @@
 чтобы можно было ещё перенаправить только stdout или только stderr.
 """
 import io
+import traceback
 import sys
 from types import TracebackType
 from typing import Type, Literal, IO, Optional, TextIO
@@ -34,6 +35,10 @@ class Redirect:
             exc_val: BaseException | None,
             exc_tb: TracebackType | None
     ) -> bool:
+
+        if exc_type is not None and self.new_stderr is not None:
+            sys.stderr.write(traceback.format_exc())
+
         sys.stdout = self.old_stdout
         sys.stderr = self.old_stderr
 
@@ -42,6 +47,8 @@ class Redirect:
         if self.new_stderr is not None:
             self.new_stderr.flush()
 
+        if self.new_stderr:
+            return True
         return False
 
 
