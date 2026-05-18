@@ -22,6 +22,7 @@ class Philosopher(threading.Thread):
             time.sleep(random.randint(1, 10))
             logger.info(f'Philosopher {self.name} is hungry.')
             try:
+
                 self.left_fork.acquire()
                 logger.info(f'Philosopher {self.name} acquired left fork')
                 if self.right_fork.locked():
