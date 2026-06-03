@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-style-10">
+    <h1>Search by author<span>Enter author name to find all books</span></h1>
+    <form action="{{ url_for('books.get_all_books_by_the_author') }}" method="post">
+        {{ form.hidden_tag() }}
+        <div class="section"><span>1</span>Author name</div>
+        <div class="inner-wrap">
+            <label>
+                {{ form.author_name.label }}
+                {{ form.author_name(type="text") }}
+            </label>
+            {% for error in form.author_name.errors %}
+                <span style="color: red;">{{ error }}</span>
+            {% endfor %}
+        </div>
+        <div class="button-section">
+            <input type="submit" value="Search"/>
+        </div>
+    </form>
+</div>
+
+{% if error %}
+    <h2>Ошибка: {{ error }}</h2>
+
+{% elif books is none %}
+
+{% elif books %}
+<table class="customTable">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Author</th>
+        <th>Счетчик просмотров</th>
+
+    </tr>
+    </thead>
+    <tbody>
+    {% for book in books %}
+    <tr>
+        <td>{{ book.id }}</td>
+        <td>{{ book.name }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.book_view_counter }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+{% else %}
+<h2> Sorry, no books this Author in DB.</h2>
+
+{% endif %}
+
+{% endblock %}
