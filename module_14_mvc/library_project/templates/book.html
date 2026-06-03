@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{% if error %}
+    <h2>Ошибка: {{ error }}</h2>
+
+{% elif book %}
+    <table class="customTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Автор</th>
+                <th>Счетчик просмотров</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{ book.id }}</td>
+                <td>{{ book.name }}</td>
+                <td>{{ book.author }}</td>
+                <td>{{ book.book_view_counter }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+{% else %}
+    <h2>Книга не найдена</h2>
+
+{% endif %}
+
+{% endblock %}
