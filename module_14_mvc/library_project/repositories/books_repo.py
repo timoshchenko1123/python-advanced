@@ -23,14 +23,14 @@ class BooksRepository:
             books = cursor.execute("select * from books_tb").fetchall()
             return books
 
-    def add_book(self, book_name, book_author):
+    def add_book(self, book_name, author_id):
         with sqlite3.connect(self.db_path) as connection:
             cursor = connection.cursor()
             try:
                 cursor.execute("""
-                insert into books_tb (book_name, book_author)
+                insert into books_tb (book_name, author_id)
                     values (?, ?)
-                """, (book_name, book_author,))
+                """, (book_name, author_id,))
                 connection.commit()
             except sqlite3.Error:
                 connection.rollback()
