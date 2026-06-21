@@ -16,7 +16,6 @@ def main():
                 author_id integer primary key autoincrement,
                 first_name text not null,
                 last_name text not null,
-                middle_name text
                 )
             """)
 
