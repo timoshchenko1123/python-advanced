@@ -10,24 +10,26 @@ logger = logging.getLogger('errors_library_service')
 
 
 class BooksService:
-    def __init__(self, repo):
+    def __init__(self, repo, authors_service):
         self.books_repo = repo
+        self.authors_service = authors_service
 
     def _row_to_dict(self, row):
-        return Book(
-            book_id=row["book_id"],
-            book_name=row["book_name"],
-            author_name=row["book_author"],
-            book_view_counter=row["book_view_counter"]
-        ).to_dict()
+        return {
+            "book_id": row["book_id"],
+            "book_name": row["book_name"],
+            "author_id": row["author_id"],
+            "book_view_counter": row["book_view_counter"]
+        }
 
-    def add_book(self, book_name: str, author_name: str) -> Dict[Any, Any]:
+    def add_book(self, book_name: str, author_id: int) -> Dict[Any, Any]:
         existing_book = self.books_repo.get_book_by_name(book_name=book_name.lower().strip())
         if existing_book:
             raise DuplicateBookError(book_name=book_name)
 
         try:
-            self.books_repo.add_book(book_name.lower().strip(), author_name.lower().strip())
+            self.authors_service.exists_author_by_id(author_id)
+            self.books_repo.add_book(book_name.lower().strip(), author_id)
         except Exception as e:
             logger.error(f'ошибка при добавлении новой книги: {e}')
             raise
@@ -89,6 +91,25 @@ class BooksService:
                 raise BookNotFoundError()
 
             self.books_repo.update_book_name_by_id(book_id=book_id, new_book_name=new_book_name.lower().strip())
+            result = self.books_repo.get_book_by_id(book_id=book_id)
+            return self._row_to_dict(result)
+        except Exception as e:
+            logger.error(f'ошибка при обновлении названия книги: {e}')
+            raise
+
+    def update_book_data(self, book_id: int, author_id: int, new_author_id: int, new_book_name: str):
+        try:
+            result = self.books_repo.get_book_by_id(book_id=book_id)
+            if not result:
+                raise BookNotFoundError()
+
+            self.authors_service.exists_author_by_id(author_id=author_id)
+
+            self.books_repo.update_book_data(
+                book_id=book_id,
+                new_book_name=new_book_name.lower().strip(),
+                new_author_id=new_author_id
+            )
             result = self.books_repo.get_book_by_id(book_id=book_id)
             return self._row_to_dict(result)
         except Exception as e:
