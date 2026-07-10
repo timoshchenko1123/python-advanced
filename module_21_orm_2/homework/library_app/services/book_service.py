@@ -27,3 +27,6 @@ class BooksService:
 
     def get_books_by_substring(self, substring: str) -> List[Book]:
         return self.repo.get_books_by_substring(substring)
+
+    def get_number_of_remaining_books_by_author(self, author_id: int) -> int:
+        return self.repo.get_number_of_remaining_books_by_author(author_id)

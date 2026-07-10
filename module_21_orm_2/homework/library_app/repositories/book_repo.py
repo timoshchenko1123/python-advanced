@@ -30,6 +30,10 @@ class BooksRepository:
     def get_books_by_substring(self, substring: str) -> Sequence[Book]:
         return self.session.scalars(select(Book).where(Book.name.ilike(f'%{substring}%'))).all()
 
-
+    def get_number_of_remaining_books_by_author(self, author_id: int) -> int:
+        book_count = self.session.scalars(select(Book.count).where(Book.author_id == author_id)).first()
+        if book_count is None:
+            return 0
+        return book_count
 
 

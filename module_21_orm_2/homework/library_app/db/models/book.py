@@ -13,3 +13,7 @@ class Book(Base):
     count: Mapped[int] = mapped_column(default=1)
     release_date: Mapped[date] = mapped_column(nullable=False)
     author_id: Mapped[int] = mapped_column(nullable=False)
+
+
+
+

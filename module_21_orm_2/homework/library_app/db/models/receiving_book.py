@@ -16,6 +16,10 @@ class ReceivingBooks(Base):
     date_of_issue: Mapped[datetime] = mapped_column(nullable=False)
     date_of_return: Mapped[datetime | None] = mapped_column(nullable=True)
 
+
+
+
+
     @hybrid_property
     def count_date_with_book(self):
         end_date = self.date_of_return or datetime.now()

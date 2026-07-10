@@ -64,3 +64,14 @@ def get_books_by_substring():
         if not books:
             return jsonify({"message": "Книг с такой подстрокой в названии нет"}), 200
         return jsonify(books_dicts_for_json(books)), 200
+
+@books_bp.route('/get_number_of_remaining_books_by_author/<int:author_id>', methods=['GET'])
+def get_number_of_remaining_books_by_author(author_id: int):
+    with GetService() as service:
+        books_count = service.get_number_of_remaining_books_by_author(author_id)
+        return jsonify({"count": books_count})
+
+@books_bp.route("/<int:book_id>", methods=['GET'])
+def delete_book_by_id(book_id: int):
+    with GetService() as service:
+        service.delete_book(book_id)
