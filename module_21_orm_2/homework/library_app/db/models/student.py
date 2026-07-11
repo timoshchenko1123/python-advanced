@@ -1,5 +1,7 @@
-from sqlalchemy import String
-from sqlalchemy.orm import Mapped, mapped_column
+from typing import List
+
+from sqlalchemy import String, Table, Column, ForeignKey, Integer
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from db.models.base import Base
 
@@ -14,3 +16,8 @@ class Student(Base):
     email: Mapped[str] = mapped_column(String(50), nullable=False)
     average_score: Mapped[float] = mapped_column(nullable=False)
     scholarship: Mapped[bool] = mapped_column(nullable=False)
+
+    receiving_book: Mapped[List["ReceivingBook"]] = relationship(back_populates="student", cascade="all, delete-orphan")
+
+
+

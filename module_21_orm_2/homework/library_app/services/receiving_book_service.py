@@ -1,4 +1,4 @@
-class ReceivingBooksService:
+class ReceivingBookService:
     def __init__(self, repo):
         self.repo = repo
 

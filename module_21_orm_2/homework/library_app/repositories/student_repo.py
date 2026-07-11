@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy import select
 
 from db.models.student import Student
-from db.models.receiving_books import ReceivingBooks
+from db.models.receiving_book import ReceivingBook
 
 
 class StudentRepository:
@@ -45,7 +45,7 @@ class StudentRepository:
     def get_debtors(self) -> Sequence[Student]:
         return self.session.scalars(
             select(Student).distinct()
-            .join(ReceivingBooks, Student.id == ReceivingBooks.student_id)
-            .where(ReceivingBooks.count_date_with_book >= 14)
-            .where(ReceivingBooks.date_of_return.is_(None))
+            .join(ReceivingBook, Student.id == ReceivingBook.student_id)
+            .where(ReceivingBook.count_date_with_book >= 14)
+            .where(ReceivingBook.date_of_return.is_(None))
         ).all()

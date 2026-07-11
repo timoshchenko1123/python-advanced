@@ -1,8 +1,10 @@
 from flask import Flask
 
-from routes.students import students_bp
-from routes.books import books_bp
-from routes.receiving_books import receiving_books_bp
+from routes.student_routes import students_bp
+from routes.book_routes import books_bp
+from routes.receiving_book_routes import receiving_books_bp
+from routes.author_routes import authors_bp
+
 from db.models.base import Base
 from db.database import engine
 
@@ -13,6 +15,7 @@ def create_app():
     app.register_blueprint(students_bp)
     app.register_blueprint(books_bp)
     app.register_blueprint(receiving_books_bp)
+    app.register_blueprint(authors_bp)
 
     return app
 

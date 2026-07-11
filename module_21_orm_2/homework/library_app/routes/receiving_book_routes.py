@@ -1,8 +1,8 @@
 from flask import Blueprint, request, jsonify
 
 from db.database import SessionLocal
-from repositories.receiving_books import ReceivingBooksRepository
-from services.receiving_books import ReceivingBooksService
+from repositories.receiving_book_repo import ReceivingBookRepository
+from services.receiving_book_service import ReceivingBookService
 
 
 receiving_books_bp = Blueprint('receiving_books', __name__, url_prefix='/receiving_books')
@@ -11,8 +11,8 @@ receiving_books_bp = Blueprint('receiving_books', __name__, url_prefix='/receivi
 class GetService:
     def __enter__(self):
         self.db = SessionLocal()
-        self.repo = ReceivingBooksRepository(self.db)
-        self.service = ReceivingBooksService(self.repo)
+        self.repo = ReceivingBookRepository(self.db)
+        self.service = ReceivingBookService(self.repo)
         return self.service
 
     def __exit__(self, exc_type, exc_val, exc_tb):

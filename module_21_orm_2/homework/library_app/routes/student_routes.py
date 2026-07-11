@@ -3,8 +3,8 @@ from typing import List, Dict, Any
 from flask import Blueprint, jsonify, request
 
 from db.database import SessionLocal
-from services.students import StudentsService
-from repositories.students import StudentRepository
+from services.student_service import StudentService
+from repositories.student_repo import StudentRepository
 from db.models.student import Student
 
 
@@ -17,7 +17,7 @@ class GetService:
     def __enter__(self):
         self.db = SessionLocal()
         self.repo = StudentRepository(self.db)
-        self.service = StudentsService(self.repo)
+        self.service = StudentService(self.repo)
         return self.service
 
     def __exit__(self, exc_type, exc_val, exc_tb):

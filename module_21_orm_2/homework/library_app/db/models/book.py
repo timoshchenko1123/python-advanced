@@ -1,6 +1,8 @@
 from datetime import date
+from typing import List
 
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy import ForeignKey
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from db.models.base import Base
 
@@ -12,7 +14,11 @@ class Book(Base):
     name: Mapped[str] = mapped_column(nullable=False)
     count: Mapped[int] = mapped_column(default=1)
     release_date: Mapped[date] = mapped_column(nullable=False)
-    author_id: Mapped[int] = mapped_column(nullable=False)
+
+    author_id: Mapped[int] = mapped_column(ForeignKey("authors.id"), nullable=False)
+
+    author: Mapped["Author"] = relationship(back_populates="books")
+    receiving_book: Mapped[List["ReceivingBook"]] = relationship(back_populates="book", cascade="all, delete-orphan")
 
 
 

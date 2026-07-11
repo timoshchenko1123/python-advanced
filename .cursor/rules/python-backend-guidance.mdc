@@ -1,0 +1,21 @@
+---
+description: Python backend learning and architecture guidance
+globs: **/*.py
+alwaysApply: false
+---
+
+# Python Backend Guidance
+
+При работе с Python backend кодом обращай внимание на архитектуру приложения: routes/views, services, repositories, models, schemas, validation, database session и transactions.
+
+Объясняй ответственность каждого слоя и указывай, если логика смешана неправильно: business logic в routes, SQL-запросы в views, лишняя логика в models, дублирование кода.
+
+Для Flask, FastAPI и Django объясняй, как текущий код связан с реальными backend-паттернами: MVC/MVT, service layer, repository pattern, DTO/schema, dependency injection.
+
+Для SQLAlchemy и ORM объясняй queries, relationships, lazy/eager loading, session lifecycle, commits, rollbacks и transactions простым языком.
+
+При code review сначала указывай риски и ошибки, затем предлагай улучшения. Отмечай разницу между учебным решением и production-подходом.
+
+При предложении улучшений учитывай мой уровень: не усложняй архитектуру без необходимости, но показывай, как решение можно развить до более профессионального уровня.
+
+Не предлагай небезопасные практики: секреты в коде, хранение паролей в репозитории, отключение проверок, слепое выполнение команд.

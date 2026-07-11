@@ -2,11 +2,11 @@ from typing import List, Dict
 from datetime import date
 
 from db.models.book import Book
-from repositories.books import BooksRepository
+from repositories.book_repo import BookRepository
 
 
-class BooksService:
-    def __init__(self, repo: BooksRepository):
+class BookService:
+    def __init__(self, repo: BookRepository):
         self.repo = repo
 
     def create_book(self, data: Dict):
@@ -28,5 +28,4 @@ class BooksService:
     def get_books_by_substring(self, substring: str) -> List[Book]:
         return self.repo.get_books_by_substring(substring)
 
-    def get_number_of_remaining_books_by_author(self, author_id: int) -> int:
-        return self.repo.get_number_of_remaining_books_by_author(author_id)
+

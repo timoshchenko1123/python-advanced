@@ -1,10 +1,10 @@
 from typing import Dict, List
 
-from repositories.students import StudentRepository
+from repositories.student_repo import StudentRepository
 from db.models.student import Student
 
 
-class StudentsService:
+class StudentService:
     def __init__(self, repo: StudentRepository):
         self.repo = repo
 

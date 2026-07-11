@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from db.models.book import Book
 
 
-class BooksRepository:
+class BookRepository:
     def __init__(self, session: Session):
         self.session = session
 
