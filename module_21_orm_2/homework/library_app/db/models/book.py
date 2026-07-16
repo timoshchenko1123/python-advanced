@@ -18,8 +18,13 @@ class Book(Base):
     author_id: Mapped[int] = mapped_column(ForeignKey("authors.id"), nullable=False)
 
     author: Mapped["Author"] = relationship(back_populates="books")
-    receiving_book: Mapped[List["ReceivingBook"]] = relationship(back_populates="book", cascade="all, delete-orphan")
+    receiving_books: Mapped[List["ReceivingBook"]] = relationship(back_populates="book", cascade="all, delete-orphan")
 
-
-
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "name": self.name,
+            "count": self.count,
+            "release_date": self.release_date
+        }
 
