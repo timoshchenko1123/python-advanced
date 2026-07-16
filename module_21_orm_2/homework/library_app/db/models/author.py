@@ -21,5 +21,5 @@ class Author(Base):
             "id": self.id,
             "name": self.name,
             "surname": self.surname,
-            "books": self.books
+            "books": [book.to_dict() for book in self.books]
         }

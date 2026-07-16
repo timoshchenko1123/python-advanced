@@ -1,35 +1,51 @@
 from typing import List, Dict, Any
 
+from repositories.student_repo import StudentRepository
 from repositories.author_repo import AuthorRepository
 from db.models.author import Author
-from exceptions import AuthorNotFoundError, BookNotFoundError
+from db.models.book import Book
+from exceptions import AuthorNotFoundError, BookNotFoundError, StudentNotFoundError
 
 
 class AuthorService:
-    def __init__(self, repo: AuthorRepository):
-        self.repo = repo
-
+    def __init__(self, author_repo: AuthorRepository, student_repo: StudentRepository):
+        self.author_repo = author_repo
+        self.student_repo = student_repo
 
     def add_author(self, name: str, surname: str) -> Author:
-        author_obj = Author(name=name, surname=surname)
-        return self.repo.add_author(author_obj)
+        """Добавить автора"""
 
+        author_obj = Author(name=name, surname=surname)
+        return self.author_repo.add_author(author_obj)
 
     def get_author_by_id(self, author_id: int) -> Author:
-        author =  self.repo.get_author_by_id(author_id)
+        """Получить автора по id"""
+
+        author =  self.author_repo.get_author_by_id(author_id)
         if author is None:
             raise AuthorNotFoundError()
         return author
 
-    def get_number_of_remaining_books_by_author(self, author_id: int) -> List[Dict[str, Any]]:
-        author = self.repo.get_author_with_books(author_id)
+    def get_authors(self) -> List[Author | None]:
+        """Получить всех авторов"""
+
+        authors = self.author_repo.get_authors()
+        if not authors:
+            raise AuthorNotFoundError
+        return authors
+
+
+    def get_not_receiving_author_books(self, author_id: int) -> List[Dict[str, Any]]:
+        """Получить не выданные книги автора"""
+
+        author = self.author_repo.get_author_with_books_and_receiving(author_id)
         if author is None:
             raise AuthorNotFoundError()
 
         if not author.books:
-            return []
+            raise BookNotFoundError()
 
-        author_books = []
+        not_receivng_author_books = []
         for book in author.books:
             count = book.count
             active = 0
@@ -40,22 +56,19 @@ class AuthorService:
                 "book_title": book.name,
                 "remained": count - active
             }
-            author_books.append(result)
+            not_receivng_author_books.append(result)
 
-        return author_books
-
+        return not_receivng_author_books
 
     def get_all_author_books(self, author_id: int) -> List[Book]:
-        author = self.repo.get_author_by_id(author_id)
+        """Получить все книги автора"""
 
-
+        author = self.author_repo.get_author_by_id(author_id)
         if author is None:
             raise AuthorNotFoundError()
 
-
-        author = self.repo.get_author_with_books_only(author_id)
+        author = self.author_repo.get_author_with_books_only(author_id)
         author_books = author.books
-        
         if author_books is None:
             raise BookNotFoundError()
 

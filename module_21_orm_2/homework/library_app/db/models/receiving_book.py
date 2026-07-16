@@ -17,8 +17,17 @@ class ReceivingBook(Base):
     date_of_issue: Mapped[datetime] = mapped_column(nullable=False)
     date_of_return: Mapped[datetime | None] = mapped_column(nullable=True)
 
-    student: Mapped["Student"] = relationship(back_populates="receiving_book")
-    book: Mapped["Book"] = relationship(back_populates="receiving_book")
+    student: Mapped["Student"] = relationship(back_populates="receiving_books")
+    book: Mapped["Book"] = relationship(back_populates="receiving_books")
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "book_id": self.book_id,
+            "student_id": self.student_id,
+            "date_of_issue": self.date_of_issue,
+            "date_of_return": self.date_of_return
+        }
 
     @hybrid_property
     def count_date_with_book(self):

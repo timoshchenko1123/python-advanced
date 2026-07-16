@@ -1,0 +1,6 @@
+name;surname;phone;email;average_score;scholarship
+Ivan;Ivanov;+79990000001;ivan.ivanov@example.com;4.7;true
+Petr;Petrov;+79990000002;petr.petrov@example.com;3.9;false
+Anna;Smirnova;+79990000003;anna.smirnova@example.com;4,5;да
+Maria;Sokolova;+79990000004;maria.sokolova@example.com;5.0;1
+Alexey;Kuznetsov;+79990000005;alexey.kuznetsov@example.com;3.6;нет
