@@ -1,0 +1,15 @@
+services:
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: dockerfile
+    ports:
+      - "8080:80"
+    depends_on:
+      - app_service
+  app_service:
+    build:
+      context: ./app_service
+      dockerfile: dockerfile
+    expose:
+      - "8080"
