@@ -1,0 +1,7 @@
+sqlalchemy
+psycopg[binary]
+uvicorn
+fastapi==0.115.*
+requests
+alembic
+
