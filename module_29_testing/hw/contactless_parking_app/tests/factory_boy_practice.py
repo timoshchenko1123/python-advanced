@@ -1,4 +1,3 @@
-from re import U
 import factory
 from factory import fuzzy
 
