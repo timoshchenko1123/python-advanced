@@ -4,11 +4,14 @@ on:
   push: 
     branches: [master]
   pull_request: 
-    branches: [master]
+    branches: [masterg]
   
 jobs: 
   tests:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: module_29_testing/hw/contactless_parking_app 
   
     steps:
       - name: Get repository code 
@@ -25,5 +28,4 @@ jobs:
           pip install -r requirements.txt
 
       - name: run tests
-        working-directory: module_29_testing/hw/contactless_parking_app
         run: pytest
