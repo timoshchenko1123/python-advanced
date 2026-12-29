@@ -46,7 +46,7 @@ def client():
             await conn.run_sync(Base.metadata.drop_all)
             await conn.run_sync(Base.metadata.create_all)
     # Один pool = одно соединение = одна in-memory БД, просто данные в таблицах мы удалим
-
+ 
     asyncio.run(setup_test_db())
 
     app.dependency_overrides[get_db] = get_override_db

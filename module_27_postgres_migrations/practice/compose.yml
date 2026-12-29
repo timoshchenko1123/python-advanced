@@ -1,0 +1,42 @@
+services:
+  app:
+    build:
+      context: ./app
+      dockerfile: 
+    ports:
+      - "8080:8080"
+    networks:
+      - backend
+    environment:
+      - DATABASE_URL: value
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ...
+      POSTGRES_PASSWORD: ...
+      POSTGRES_DB: ...
+    networks:
+      - backend
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgres/data
+      - pglogs:/var/log/postgres
+    healthcheck:
+      test: ["executable", "arg"]
+      interval: 1m30s
+      timeout: 30s
+      retries: 5
+      start_period: 30s
+
+
+
+networks:
+  backend:
+volumes:
+  pgdata:
+  pglogs:

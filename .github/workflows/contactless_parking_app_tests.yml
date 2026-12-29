@@ -25,4 +25,5 @@ jobs:
         pip install -r requirements.txt
 
     - name: run tests
+      working-directory: module_29_testing/hw/contactless_parking_app
       run: pytest

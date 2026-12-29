@@ -35,7 +35,7 @@ def test_create_recipe(client):
     assert response.status_code == 201
 
 
-def test_the_recipe_list_after_adding_a_recipe(client, add_recipe):
+def test_the_recipe_list_after_adding_a_recipe(client):
     """проверка списка рецептов после добавления рецепта"""
 
     response = client.get("/recipes")
@@ -55,7 +55,7 @@ def test_recept_data_after_adding(client, add_recipe):
     assert data["number_of_views"] == 1, "нет инкремента просмотров рецепта при запросе"
 
 
-def test_for_non_existing_resource(client, add_recipe):
+def test_for_non_existing_resource(client):
     """проверка на не существующий рецепт"""
 
     response = client.get("/recipes/999")
@@ -72,7 +72,7 @@ def test_creating_a_recipe_with_incorrect_data(client):
         assert response.status_code == 422, "валидация не работает"
 
 
-def test_creating_a_resource_with_a_new_name(client, add_recipe):
+def test_creating_a_resource_with_a_new_name(client):
     """проверка бизнес логики: создание ресурса с повторным названием"""
 
     response = client.post("/recipes", json=RECIPE)

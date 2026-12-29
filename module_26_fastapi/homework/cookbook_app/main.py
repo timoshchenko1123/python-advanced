@@ -2,7 +2,6 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from . import models
 from .database import Base, engine
 from .routes import router
 
