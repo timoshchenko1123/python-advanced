@@ -1,8 +1,8 @@
 -r requirements.txt
-pytest
-httpx
-factory-boy
-black
-isort
-flake8
-mypy
+pytest>=9.0,<10
+httpx>=0.28,<1
+factory-boy>=3.3,<4
+black>=26.0,<27
+isort>=9.0,<10
+flake8>=7.0,<8
+mypy>=1.0,<2
