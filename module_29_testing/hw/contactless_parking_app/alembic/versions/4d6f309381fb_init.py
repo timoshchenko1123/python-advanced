@@ -39,10 +39,8 @@ def upgrade() -> None:
         sa.Column("opened", sa.Boolean(), nullable=False),
         sa.Column("count_places", sa.Integer(), nullable=False),
         sa.Column("count_available_places", sa.Integer(), nullable=False),
-        sa.CheckConstraint(
-            "count_available_places >= 0 \
-                AND count_available_places <= count_places"
-        ),
+        sa.CheckConstraint("count_available_places >= 0 \
+                AND count_available_places <= count_places"),
         sa.PrimaryKeyConstraint("id"),
         sa.UniqueConstraint("address"),
     )
