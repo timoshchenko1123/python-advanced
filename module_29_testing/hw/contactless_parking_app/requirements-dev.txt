@@ -2,3 +2,7 @@
 pytest
 httpx
 factory-boy
+black
+isort
+flake8
+mypy
