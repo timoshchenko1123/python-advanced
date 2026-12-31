@@ -1,8 +1,15 @@
-from typing import List
 from datetime import datetime
+from typing import List
 
+from sqlalchemy import (
+    INTEGER,
+    VARCHAR,
+    Boolean,
+    CheckConstraint,
+    ForeignKey,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from sqlalchemy import VARCHAR, Boolean, CheckConstraint, UniqueConstraint, INTEGER, ForeignKey
+
 from database import Base
 
 
@@ -15,7 +22,9 @@ class Client(Base):
     credit_card: Mapped[str] = mapped_column(VARCHAR(50), nullable=False, unique=True)
     car_number: Mapped[str] = mapped_column(VARCHAR(10), nullable=False)
 
-    client_parking: Mapped[List["ClientParking"]] = relationship(back_populates="client")
+    client_parking: Mapped[List["ClientParking"]] = relationship(
+        back_populates="client"
+    )
 
 
 class Parking(Base):
@@ -27,10 +36,14 @@ class Parking(Base):
     count_places: Mapped[int] = mapped_column(nullable=False)
     count_available_places: Mapped[int] = mapped_column(nullable=False)
 
-    client_parking: Mapped[List["ClientParking"]] = relationship(back_populates="parking")
+    client_parking: Mapped[List["ClientParking"]] = relationship(
+        back_populates="parking"
+    )
 
     __table_args__ = (
-        CheckConstraint("count_available_places >= 0 AND count_available_places <= count_places"), 
+        CheckConstraint(
+            "count_available_places >= 0 AND count_available_places <= count_places"
+        ),
     )
 
 
@@ -45,12 +58,13 @@ class ClientParking(Base):
 
     client: Mapped["Client"] = relationship(back_populates="client_parking")
     parking: Mapped["Parking"] = relationship(back_populates="client_parking")
-    
+
     # __table_args__ = (
     #     UniqueConstraint("client_id", "parking_id", name="unique_client_parking"),
-    # ) 
-    # убираю этот атрибут, так как он нарушает логику приложения, клиент не может заехать на одну и ту же парковку второй раз
+    # )
+    # убираю этот атрибут, так как он нарушает логику приложения,
+    # клиент не может заехать на одну и ту же парковку второй раз
 
 
-
-# по правильному, делается еще модель истории заездов/выездов для каждой сущности ClientParking, но в тз этого нет
+# по хорошему, делается еще модель истории заездов/выездов
+# для каждой сущности ClientParking, но в тз этого нет

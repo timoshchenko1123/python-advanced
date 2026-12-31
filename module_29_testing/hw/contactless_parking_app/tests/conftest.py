@@ -1,27 +1,25 @@
-import pytest
 from collections.abc import Generator
-from database import Base, get_db
 
+import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import StaticPool, create_engine
-from sqlalchemy.orm import sessionmaker, Session
+from sqlalchemy.orm import Session, sessionmaker
 
+from database import Base, get_db
 from main import app
-
 
 TEST_DATABASE_URL = "sqlite:///:memory:"
 test_engine = create_engine(
     TEST_DATABASE_URL,
     echo=False,
     connect_args={"check_same_thread": False},
-    poolclass=StaticPool
+    poolclass=StaticPool,
 )
 
 TestSessionLocal = sessionmaker(
-    bind=test_engine,
-    autoflush=False,
-    expire_on_commit=False
+    bind=test_engine, autoflush=False, expire_on_commit=False
 )
+
 
 def get_override_db() -> Generator[Session, None, None]:
     """Выдает сессию с подменной бд"""
@@ -33,6 +31,7 @@ def get_override_db() -> Generator[Session, None, None]:
         except Exception:
             session.rollback()
             raise
+
 
 @pytest.fixture(scope="function")
 def client():
@@ -49,7 +48,5 @@ def client():
 
     with TestClient(app) as client:
         yield client
-    
+
     app.dependency_overrides.clear()
-
-

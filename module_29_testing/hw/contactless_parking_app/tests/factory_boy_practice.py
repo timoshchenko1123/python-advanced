@@ -1,5 +1,4 @@
 import factory
-from factory import fuzzy
 
 
 class UserFactory(factory.Factory):
